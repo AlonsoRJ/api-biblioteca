@@ -1,0 +1,6626 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "e6e0b3fc-0d84-40a6-a61d-f4f14321e162",
+        "name": "01 - Listar libros",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "59fdbd25-2cb8-4bc5-ba1c-f101e74921bd",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Devuelve un array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+              ],
+              "_lastExecutionId": "c28dab6a-d1d0-4234-a574-7790d84d93fd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "59400c5e-3963-42b4-a73b-c1e41c3badcc",
+        "name": "02 - Crear libro 1",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Harry Potter y la piedra filosofal\",\n  \"author\": \"J.K. Rowling\",\n  \"description\": \"Un alumno descubre un mundo de magia.\",\n  \"price\": 19.95,\n  \"stock\": 5,\n  \"genre\": \"Fantasía\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "812fdaaa-f0e4-4242-aff8-1b9c12518269",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Libro registrado\", function () { pm.expect(pm.response.json().title).to.eql(\"Harry Potter y la piedra filosofal\"); });",
+                "if (pm.response.code === 201) pm.collectionVariables.set(\"book1Id\", pm.response.json().id);"
+              ],
+              "_lastExecutionId": "fb5f4754-8236-4005-9fe7-b67c089a1c6c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9c92027a-db7a-47e1-8b7c-de0f923189f0",
+        "name": "03 - Crear libro 2",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"El principito\",\n  \"author\": \"Antoine de Saint-Exupéry\",\n  \"description\": \"El viaje de un pequeño príncipe.\",\n  \"price\": 12.5,\n  \"stock\": 0,\n  \"genre\": \"Novela\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "6fd4f6a8-a0ed-4ce7-acfe-e94a4933538c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Libro registrado\", function () { pm.expect(pm.response.json().title).to.eql(\"El principito\"); });",
+                "if (pm.response.code === 201) pm.collectionVariables.set(\"book2Id\", pm.response.json().id);"
+              ],
+              "_lastExecutionId": "3b1c43b2-b1e4-4bc2-97e9-c2390ad1a595"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cfc32550-3a01-4d9a-b614-5d70284ba81a",
+        "name": "04 - Crear libro 3",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"description\": \"Una historia sobre una sociedad vigilada.\",\n  \"price\": 14.9,\n  \"stock\": 3,\n  \"genre\": \"Novela\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "82a604b0-e64d-4c9b-bd60-1fce6375cc04",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Libro registrado\", function () { pm.expect(pm.response.json().title).to.eql(\"1984\"); });",
+                "if (pm.response.code === 201) pm.collectionVariables.set(\"book3Id\", pm.response.json().id);"
+              ],
+              "_lastExecutionId": "72bf949b-cf3e-4247-95bb-172a51844c68"
+            }
+          }
+        ]
+      },
+      {
+        "id": "aa210b5f-b2f5-4cfc-9638-bb061385177e",
+        "name": "05 - Consultar libro por ID",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "{{book1Id}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a0355b94-f65a-44fc-81d7-304f442aa7c3",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"ID correcto\", function () { pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get(\"book1Id\"))); });"
+              ],
+              "_lastExecutionId": "4715d0a2-9cc6-4444-9cb5-3a234dd7b484"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f123d71b-f839-48ef-9b34-f0b9a33991b9",
+        "name": "06 - Modificar precio y stock (PUT)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "{{book1Id}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Harry Potter y la piedra filosofal\",\n  \"author\": \"J.K. Rowling\",\n  \"description\": \"Un alumno descubre un mundo de magia.\",\n  \"price\": 16.95,\n  \"stock\": 8,\n  \"genre\": \"Fantasía\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "33688d61-969b-480d-ad40-eafdc29b9ad5",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Precio y stock actualizados\", function () { const b=pm.response.json(); pm.expect(Number(b.price)).to.eql(16.95); pm.expect(b.stock).to.eql(8); });"
+              ],
+              "_lastExecutionId": "f8b3e1ed-5740-41f4-804d-13cdd43fdfc4"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9315f93f-027e-4aa0-b0b2-66df89e5805e",
+        "name": "07 - Actualizar descripción (PATCH)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "{{book2Id}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"description\": \"Un pequeño príncipe visita distintos planetas.\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5a67ad8c-0c4f-4472-a6b2-a35695f9fe13",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Descripción actualizada y título conservado\", function () { const b=pm.response.json(); pm.expect(b.description).to.eql(\"Un pequeño príncipe visita distintos planetas.\"); pm.expect(b.title).to.eql(\"El principito\"); });"
+              ],
+              "_lastExecutionId": "79c8b703-5975-422e-a860-24b17bea51db"
+            }
+          }
+        ]
+      },
+      {
+        "id": "0d9f3f7c-c5ff-49c4-970e-4e83c3d8e1cf",
+        "name": "08 - Eliminar libro",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "{{book3Id}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "78fe00e1-6790-41c8-90cc-855eba1d4a6f",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Confirma eliminación\", function () { pm.expect(pm.response.json().message).to.eql(\"Libro eliminado correctamente.\"); });"
+              ],
+              "_lastExecutionId": "faff3f0c-082b-4c62-bb19-75e9a07fee20"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a1588be2-abc2-4603-b76d-1b2cb76c0b67",
+        "name": "09 - Libro inexistente (404)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "{{book3Id}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "e77422c7-b1d5-499d-af57-578c93163392",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Devuelve mensaje de error\", function () { pm.expect(pm.response.json()).to.have.property(\"message\"); });"
+              ],
+              "_lastExecutionId": "a69190d3-cbec-460b-b203-da3c7f36f508"
+            }
+          }
+        ]
+      },
+      {
+        "id": "93e472aa-656f-409a-ac47-a3c92941ef7e",
+        "name": "10 - Datos incorrectos (422)",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"\",\n  \"price\": -5,\n  \"stock\": -2,\n  \"genre\": \"Novela\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "ccf5c13b-3640-494c-8f0a-8ae3fd71cb15",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Errores en los cuatro campos\", function () { const e=pm.response.json().errors; [\"title\",\"author\",\"price\",\"stock\"].forEach(k => pm.expect(e).to.have.property(k)); });"
+              ],
+              "_lastExecutionId": "7a3185fa-1ea2-4187-a93d-5d948e515f32"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e7cb81d7-ba65-494b-9b96-3df8a6839091",
+        "name": "11 - Búsqueda por autor",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "search"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [
+              {
+                "key": "author",
+                "value": "J.K. Rowling"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "2ea4407b-7fbb-4cb9-863f-788f9e93b8b6",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Autor correcto\", function () { const a=pm.response.json(); pm.expect(a.length).to.be.greaterThan(0); pm.expect(a.every(b => b.author.includes(\"J.K. Rowling\"))).to.eql(true); });"
+              ],
+              "_lastExecutionId": "5b5bafd5-cb3d-49b9-85f5-cdf0bcddf686"
+            }
+          }
+        ]
+      },
+      {
+        "id": "0c484cc4-0ae5-4279-9373-b718651fdf4d",
+        "name": "12 - Filtrado por género",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "genre"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [
+              {
+                "key": "name",
+                "value": "Novela"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "d35d75c6-0133-4117-9518-4e8049cedf16",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Género correcto\", function () { const a=pm.response.json(); pm.expect(a.length).to.be.greaterThan(0); pm.expect(a.every(b => b.genre===\"Novela\")).to.eql(true); });"
+              ],
+              "_lastExecutionId": "a60678f4-c95b-4f2e-a6df-138251dfc1f3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6e389e07-2727-47e7-a21b-8c8c634f0023",
+        "name": "13 - Libros disponibles",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books",
+              "available"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "06b866c4-0fe9-4bf4-9a99-57a32d806eff",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Solo stock positivo\", function () { const a=pm.response.json(); pm.expect(a.length).to.be.greaterThan(0); pm.expect(a.every(b => b.stock>0)).to.eql(true); });"
+              ],
+              "_lastExecutionId": "0bdd2277-7989-47ff-98a0-dc01c37d6c12"
+            }
+          }
+        ]
+      },
+      {
+        "id": "db1342e4-5f14-4ae9-80e3-2f96165907e8",
+        "name": "14 - Listado final",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "50aab169-2958-41b2-80ba-67e3d71f2aa8",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"El eliminado ya no aparece\", function () { const a=pm.response.json(); pm.expect(a.some(b => String(b.id)===String(pm.collectionVariables.get(\"book3Id\")))).to.eql(false); });"
+              ],
+              "_lastExecutionId": "3ba24858-2e58-41c7-a0a6-223d9ff00cf6"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:8000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "book1Id"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "book2Id"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "book3Id"
+      }
+    ],
+    "info": {
+      "_postman_id": "adf3047f-be5b-4715-b108-66323d289f7e",
+      "name": "API Biblioteca - CRUD y ampliaciones",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Ejecutar en orden desde una base de datos recién migrada. Los POST almacenan los IDs automáticamente.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "4733d913-1fa2-4785-96a1-e541a2fccfc1",
+    "values": []
+  },
+  "globals": {
+    "id": "31744f6d-1a65-47f3-94cb-8f20278ae92c",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 42,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 142.92857142857142,
+      "responseMin": 115,
+      "responseMax": 186,
+      "responseSd": 18.26966371460892,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1797498675430,
+      "completed": 1797498677763
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 14,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "950a2529-028c-4012-a533-a064b5698a33",
+          "httpRequestId": "7c86ea97-49ab-49ea-9ba5-04ee06958ca7"
+        },
+        "item": {
+          "id": "e6e0b3fc-0d84-40a6-a61d-f4f14321e162",
+          "name": "01 - Listar libros",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "59fdbd25-2cb8-4bc5-ba1c-f101e74921bd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Devuelve un array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                ],
+                "_lastExecutionId": "c28dab6a-d1d0-4234-a574-7790d84d93fd"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4ebaaa61-7b8c-4158-870a-5180504e6e90",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "b9624005-221a-4664-844e-fa5da6513a71",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:15 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 159,
+          "responseSize": 2
+        },
+        "id": "e6e0b3fc-0d84-40a6-a61d-f4f14321e162",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Devuelve un array",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "0f3732e5-c48c-4db7-9d7d-b684373115a8",
+          "length": 14,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "6f805231-f614-4e8a-b049-d23d6ae72e9e"
+        },
+        "item": {
+          "id": "59400c5e-3963-42b4-a73b-c1e41c3badcc",
+          "name": "02 - Crear libro 1",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Harry Potter y la piedra filosofal\",\n  \"author\": \"J.K. Rowling\",\n  \"description\": \"Un alumno descubre un mundo de magia.\",\n  \"price\": 19.95,\n  \"stock\": 5,\n  \"genre\": \"Fantasía\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "812fdaaa-f0e4-4242-aff8-1b9c12518269",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Libro registrado\", function () { pm.expect(pm.response.json().title).to.eql(\"Harry Potter y la piedra filosofal\"); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"book1Id\", pm.response.json().id);"
+                ],
+                "_lastExecutionId": "fb5f4754-8236-4005-9fe7-b67c089a1c6c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e9a9b0d0-7d13-4269-9866-9c4cda7c8537",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "193",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Harry Potter y la piedra filosofal\",\n  \"author\": \"J.K. Rowling\",\n  \"description\": \"Un alumno descubre un mundo de magia.\",\n  \"price\": 19.95,\n  \"stock\": 5,\n  \"genre\": \"Fantasía\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "5d503489-3537-4a75-9fbf-1f4e695c3948",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:15 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              72,
+              97,
+              114,
+              114,
+              121,
+              32,
+              80,
+              111,
+              116,
+              116,
+              101,
+              114,
+              32,
+              121,
+              32,
+              108,
+              97,
+              32,
+              112,
+              105,
+              101,
+              100,
+              114,
+              97,
+              32,
+              102,
+              105,
+              108,
+              111,
+              115,
+              111,
+              102,
+              97,
+              108,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              74,
+              46,
+              75,
+              46,
+              32,
+              82,
+              111,
+              119,
+              108,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              97,
+              108,
+              117,
+              109,
+              110,
+              111,
+              32,
+              100,
+              101,
+              115,
+              99,
+              117,
+              98,
+              114,
+              101,
+              32,
+              117,
+              110,
+              32,
+              109,
+              117,
+              110,
+              100,
+              111,
+              32,
+              100,
+              101,
+              32,
+              109,
+              97,
+              103,
+              105,
+              97,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              57,
+              46,
+              57,
+              53,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              53,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              70,
+              97,
+              110,
+              116,
+              97,
+              115,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 186,
+          "responseSize": 267
+        },
+        "id": "59400c5e-3963-42b4-a73b-c1e41c3badcc",
+        "assertions": [
+          {
+            "assertion": "HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Libro registrado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f199910f-51b4-4ae2-bb55-74c23d5102eb",
+          "length": 14,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "90ca6814-39ef-4c62-94b5-58e56eff9485"
+        },
+        "item": {
+          "id": "9c92027a-db7a-47e1-8b7c-de0f923189f0",
+          "name": "03 - Crear libro 2",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"El principito\",\n  \"author\": \"Antoine de Saint-Exupéry\",\n  \"description\": \"El viaje de un pequeño príncipe.\",\n  \"price\": 12.5,\n  \"stock\": 0,\n  \"genre\": \"Novela\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "6fd4f6a8-a0ed-4ce7-acfe-e94a4933538c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Libro registrado\", function () { pm.expect(pm.response.json().title).to.eql(\"El principito\"); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"book2Id\", pm.response.json().id);"
+                ],
+                "_lastExecutionId": "3b1c43b2-b1e4-4bc2-97e9-c2390ad1a595"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f4a0ed06-7840-4f1d-a9bd-b3a95993baa3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "178",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"El principito\",\n  \"author\": \"Antoine de Saint-Exupéry\",\n  \"description\": \"El viaje de un pequeño príncipe.\",\n  \"price\": 12.5,\n  \"stock\": 0,\n  \"genre\": \"Novela\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "a64a4cc5-1ecf-45d9-be93-ad441a812071",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              112,
+              114,
+              105,
+              110,
+              99,
+              105,
+              112,
+              105,
+              116,
+              111,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              110,
+              116,
+              111,
+              105,
+              110,
+              101,
+              32,
+              100,
+              101,
+              32,
+              83,
+              97,
+              105,
+              110,
+              116,
+              45,
+              69,
+              120,
+              117,
+              112,
+              92,
+              117,
+              48,
+              48,
+              101,
+              57,
+              114,
+              121,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              118,
+              105,
+              97,
+              106,
+              101,
+              32,
+              100,
+              101,
+              32,
+              117,
+              110,
+              32,
+              112,
+              101,
+              113,
+              117,
+              101,
+              92,
+              117,
+              48,
+              48,
+              102,
+              49,
+              111,
+              32,
+              112,
+              114,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              110,
+              99,
+              105,
+              112,
+              101,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              50,
+              46,
+              53,
+              48,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              48,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              118,
+              101,
+              108,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 154,
+          "responseSize": 261
+        },
+        "id": "9c92027a-db7a-47e1-8b7c-de0f923189f0",
+        "assertions": [
+          {
+            "assertion": "HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Libro registrado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f1988f20-f86c-4ee5-87bb-8991e81469f9",
+          "length": 14,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "b9ed7ade-69b0-4984-a4e2-25a2035fbc40"
+        },
+        "item": {
+          "id": "cfc32550-3a01-4d9a-b614-5d70284ba81a",
+          "name": "04 - Crear libro 3",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"description\": \"Una historia sobre una sociedad vigilada.\",\n  \"price\": 14.9,\n  \"stock\": 3,\n  \"genre\": \"Novela\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "82a604b0-e64d-4c9b-bd60-1fce6375cc04",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Libro registrado\", function () { pm.expect(pm.response.json().title).to.eql(\"1984\"); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"book3Id\", pm.response.json().id);"
+                ],
+                "_lastExecutionId": "72bf949b-cf3e-4247-95bb-172a51844c68"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d6fb4eef-699f-49c2-ad5d-74958e8a6fdf",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "164",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"1984\",\n  \"author\": \"George Orwell\",\n  \"description\": \"Una historia sobre una sociedad vigilada.\",\n  \"price\": 14.9,\n  \"stock\": 3,\n  \"genre\": \"Novela\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "446cf384-4bfe-4fb6-97fe-7163686d7bd7",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              51,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              49,
+              57,
+              56,
+              52,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              71,
+              101,
+              111,
+              114,
+              103,
+              101,
+              32,
+              79,
+              114,
+              119,
+              101,
+              108,
+              108,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              97,
+              32,
+              104,
+              105,
+              115,
+              116,
+              111,
+              114,
+              105,
+              97,
+              32,
+              115,
+              111,
+              98,
+              114,
+              101,
+              32,
+              117,
+              110,
+              97,
+              32,
+              115,
+              111,
+              99,
+              105,
+              101,
+              100,
+              97,
+              100,
+              32,
+              118,
+              105,
+              103,
+              105,
+              108,
+              97,
+              100,
+              97,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              52,
+              46,
+              57,
+              48,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              51,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              118,
+              101,
+              108,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 148,
+          "responseSize": 235
+        },
+        "id": "cfc32550-3a01-4d9a-b614-5d70284ba81a",
+        "assertions": [
+          {
+            "assertion": "HTTP 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Libro registrado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "b2a1f918-6338-418f-a5d5-da5c62403093",
+          "length": 14,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "155761fb-6c71-4701-ae24-b025a274f957"
+        },
+        "item": {
+          "id": "aa210b5f-b2f5-4cfc-9638-bb061385177e",
+          "name": "05 - Consultar libro por ID",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "{{book1Id}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a0355b94-f65a-44fc-81d7-304f442aa7c3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"ID correcto\", function () { pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get(\"book1Id\"))); });"
+                ],
+                "_lastExecutionId": "4715d0a2-9cc6-4444-9cb5-3a234dd7b484"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "9bc8ce9e-846e-4c47-ac86-422c162ab739",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "33aa2219-3a52-498b-94ac-8a0b460d9fac",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              72,
+              97,
+              114,
+              114,
+              121,
+              32,
+              80,
+              111,
+              116,
+              116,
+              101,
+              114,
+              32,
+              121,
+              32,
+              108,
+              97,
+              32,
+              112,
+              105,
+              101,
+              100,
+              114,
+              97,
+              32,
+              102,
+              105,
+              108,
+              111,
+              115,
+              111,
+              102,
+              97,
+              108,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              74,
+              46,
+              75,
+              46,
+              32,
+              82,
+              111,
+              119,
+              108,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              97,
+              108,
+              117,
+              109,
+              110,
+              111,
+              32,
+              100,
+              101,
+              115,
+              99,
+              117,
+              98,
+              114,
+              101,
+              32,
+              117,
+              110,
+              32,
+              109,
+              117,
+              110,
+              100,
+              111,
+              32,
+              100,
+              101,
+              32,
+              109,
+              97,
+              103,
+              105,
+              97,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              57,
+              46,
+              57,
+              53,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              53,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              70,
+              97,
+              110,
+              116,
+              97,
+              115,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 135,
+          "responseSize": 267
+        },
+        "id": "aa210b5f-b2f5-4cfc-9638-bb061385177e",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "ID correcto",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "07a7ec97-0ffc-4c72-9fbd-44baf8890d17",
+          "length": 14,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "9932d81a-8512-4e5e-bf02-1e27e66e5ffb"
+        },
+        "item": {
+          "id": "f123d71b-f839-48ef-9b34-f0b9a33991b9",
+          "name": "06 - Modificar precio y stock (PUT)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "{{book1Id}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Harry Potter y la piedra filosofal\",\n  \"author\": \"J.K. Rowling\",\n  \"description\": \"Un alumno descubre un mundo de magia.\",\n  \"price\": 16.95,\n  \"stock\": 8,\n  \"genre\": \"Fantasía\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "33688d61-969b-480d-ad40-eafdc29b9ad5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Precio y stock actualizados\", function () { const b=pm.response.json(); pm.expect(Number(b.price)).to.eql(16.95); pm.expect(b.stock).to.eql(8); });"
+                ],
+                "_lastExecutionId": "f8b3e1ed-5740-41f4-804d-13cdd43fdfc4"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c0a75733-7a3e-47f9-b551-7f8a32e8099c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "193",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"Harry Potter y la piedra filosofal\",\n  \"author\": \"J.K. Rowling\",\n  \"description\": \"Un alumno descubre un mundo de magia.\",\n  \"price\": 16.95,\n  \"stock\": 8,\n  \"genre\": \"Fantasía\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "968a0a12-cd7c-452a-a643-44828f105225",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              72,
+              97,
+              114,
+              114,
+              121,
+              32,
+              80,
+              111,
+              116,
+              116,
+              101,
+              114,
+              32,
+              121,
+              32,
+              108,
+              97,
+              32,
+              112,
+              105,
+              101,
+              100,
+              114,
+              97,
+              32,
+              102,
+              105,
+              108,
+              111,
+              115,
+              111,
+              102,
+              97,
+              108,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              74,
+              46,
+              75,
+              46,
+              32,
+              82,
+              111,
+              119,
+              108,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              97,
+              108,
+              117,
+              109,
+              110,
+              111,
+              32,
+              100,
+              101,
+              115,
+              99,
+              117,
+              98,
+              114,
+              101,
+              32,
+              117,
+              110,
+              32,
+              109,
+              117,
+              110,
+              100,
+              111,
+              32,
+              100,
+              101,
+              32,
+              109,
+              97,
+              103,
+              105,
+              97,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              54,
+              46,
+              57,
+              53,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              56,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              70,
+              97,
+              110,
+              116,
+              97,
+              115,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 129,
+          "responseSize": 267
+        },
+        "id": "f123d71b-f839-48ef-9b34-f0b9a33991b9",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Precio y stock actualizados",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "375e7464-44cb-490a-a661-5f2b65262f59",
+          "length": 14,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "81f3f554-64b2-4a7c-a640-db0e4889091a"
+        },
+        "item": {
+          "id": "9315f93f-027e-4aa0-b0b2-66df89e5805e",
+          "name": "07 - Actualizar descripción (PATCH)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "{{book2Id}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Un pequeño príncipe visita distintos planetas.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5a67ad8c-0c4f-4472-a6b2-a35695f9fe13",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Descripción actualizada y título conservado\", function () { const b=pm.response.json(); pm.expect(b.description).to.eql(\"Un pequeño príncipe visita distintos planetas.\"); pm.expect(b.title).to.eql(\"El principito\"); });"
+                ],
+                "_lastExecutionId": "79c8b703-5975-422e-a860-24b17bea51db"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "2"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "dc984c0d-7f84-45ea-ba9f-dd1c0bbede54",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "71",
+              "system": true
+            }
+          ],
+          "method": "PATCH",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"description\": \"Un pequeño príncipe visita distintos planetas.\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "8eedf115-5119-4cc3-b454-767d82301884",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              112,
+              114,
+              105,
+              110,
+              99,
+              105,
+              112,
+              105,
+              116,
+              111,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              110,
+              116,
+              111,
+              105,
+              110,
+              101,
+              32,
+              100,
+              101,
+              32,
+              83,
+              97,
+              105,
+              110,
+              116,
+              45,
+              69,
+              120,
+              117,
+              112,
+              92,
+              117,
+              48,
+              48,
+              101,
+              57,
+              114,
+              121,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              112,
+              101,
+              113,
+              117,
+              101,
+              92,
+              117,
+              48,
+              48,
+              102,
+              49,
+              111,
+              32,
+              112,
+              114,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              110,
+              99,
+              105,
+              112,
+              101,
+              32,
+              118,
+              105,
+              115,
+              105,
+              116,
+              97,
+              32,
+              100,
+              105,
+              115,
+              116,
+              105,
+              110,
+              116,
+              111,
+              115,
+              32,
+              112,
+              108,
+              97,
+              110,
+              101,
+              116,
+              97,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              50,
+              46,
+              53,
+              48,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              48,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              118,
+              101,
+              108,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 135,
+          "responseSize": 275
+        },
+        "id": "9315f93f-027e-4aa0-b0b2-66df89e5805e",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Descripción actualizada y título conservado",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "f447f474-b5a4-4e84-9208-1a9788efdad1",
+          "length": 14,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "958cb560-7726-4a1e-96f5-b2f754b58e7e"
+        },
+        "item": {
+          "id": "0d9f3f7c-c5ff-49c4-970e-4e83c3d8e1cf",
+          "name": "08 - Eliminar libro",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "{{book3Id}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "78fe00e1-6790-41c8-90cc-855eba1d4a6f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Confirma eliminación\", function () { pm.expect(pm.response.json().message).to.eql(\"Libro eliminado correctamente.\"); });"
+                ],
+                "_lastExecutionId": "faff3f0c-082b-4c62-bb19-75e9a07fee20"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "3"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e80fcd81-7473-4b23-929f-900260d806c4",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "401552eb-2eb0-4490-ab72-67c4ccde6652",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              105,
+              98,
+              114,
+              111,
+              32,
+              101,
+              108,
+              105,
+              109,
+              105,
+              110,
+              97,
+              100,
+              111,
+              32,
+              99,
+              111,
+              114,
+              114,
+              101,
+              99,
+              116,
+              97,
+              109,
+              101,
+              110,
+              116,
+              101,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 117,
+          "responseSize": 44
+        },
+        "id": "0d9f3f7c-c5ff-49c4-970e-4e83c3d8e1cf",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Confirma eliminación",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "0e4dd303-22f1-4e70-a073-bd99bb4633c5",
+          "length": 14,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "65bc180f-c9e4-4ef2-a30c-af5cac3515a3"
+        },
+        "item": {
+          "id": "a1588be2-abc2-4603-b76d-1b2cb76c0b67",
+          "name": "09 - Libro inexistente (404)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "{{book3Id}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e77422c7-b1d5-499d-af57-578c93163392",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Devuelve mensaje de error\", function () { pm.expect(pm.response.json()).to.have.property(\"message\"); });"
+                ],
+                "_lastExecutionId": "a69190d3-cbec-460b-b203-da3c7f36f508"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "3"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "54153092-43f4-4900-bd4e-24ed5bf9b147",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "66811a73-4009-4951-bd96-07afd17fd222",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:16 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              32,
+              34,
+              78,
+              111,
+              32,
+              113,
+              117,
+              101,
+              114,
+              121,
+              32,
+              114,
+              101,
+              115,
+              117,
+              108,
+              116,
+              115,
+              32,
+              102,
+              111,
+              114,
+              32,
+              109,
+              111,
+              100,
+              101,
+              108,
+              32,
+              91,
+              65,
+              112,
+              112,
+              92,
+              92,
+              77,
+              111,
+              100,
+              101,
+              108,
+              115,
+              92,
+              92,
+              66,
+              111,
+              111,
+              107,
+              93,
+              32,
+              51,
+              34,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 157,
+          "responseSize": 69
+        },
+        "id": "a1588be2-abc2-4603-b76d-1b2cb76c0b67",
+        "assertions": [
+          {
+            "assertion": "HTTP 404",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Devuelve mensaje de error",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "7ec2432d-9882-46b2-80ed-e02036d38b45",
+          "length": 14,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "a0816954-4035-47c9-8fc6-7d7b540c9ce7"
+        },
+        "item": {
+          "id": "93e472aa-656f-409a-ac47-a3c92941ef7e",
+          "name": "10 - Datos incorrectos (422)",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"price\": -5,\n  \"stock\": -2,\n  \"genre\": \"Novela\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ccf5c13b-3640-494c-8f0a-8ae3fd71cb15",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Errores en los cuatro campos\", function () { const e=pm.response.json().errors; [\"title\",\"author\",\"price\",\"stock\"].forEach(k => pm.expect(e).to.have.property(k)); });"
+                ],
+                "_lastExecutionId": "7a3185fa-1ea2-4187-a93d-5d948e515f32"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a065b0ca-ce03-469b-a13c-406c9cdc0353",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "68",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"\",\n  \"price\": -5,\n  \"stock\": -2,\n  \"genre\": \"Novela\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "b4af9696-a87f-4ab4-bea1-3e6fbd9a01a9",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:17 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              99,
+              97,
+              109,
+              112,
+              111,
+              32,
+              116,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              116,
+              117,
+              108,
+              111,
+              32,
+              101,
+              115,
+              32,
+              111,
+              98,
+              108,
+              105,
+              103,
+              97,
+              116,
+              111,
+              114,
+              105,
+              111,
+              46,
+              32,
+              40,
+              97,
+              110,
+              100,
+              32,
+              51,
+              32,
+              109,
+              111,
+              114,
+              101,
+              32,
+              101,
+              114,
+              114,
+              111,
+              114,
+              115,
+              41,
+              34,
+              44,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              115,
+              34,
+              58,
+              123,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              91,
+              34,
+              69,
+              108,
+              32,
+              99,
+              97,
+              109,
+              112,
+              111,
+              32,
+              116,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              116,
+              117,
+              108,
+              111,
+              32,
+              101,
+              115,
+              32,
+              111,
+              98,
+              108,
+              105,
+              103,
+              97,
+              116,
+              111,
+              114,
+              105,
+              111,
+              46,
+              34,
+              93,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              91,
+              34,
+              69,
+              108,
+              32,
+              99,
+              97,
+              109,
+              112,
+              111,
+              32,
+              97,
+              117,
+              116,
+              111,
+              114,
+              32,
+              101,
+              115,
+              32,
+              111,
+              98,
+              108,
+              105,
+              103,
+              97,
+              116,
+              111,
+              114,
+              105,
+              111,
+              46,
+              34,
+              93,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              91,
+              34,
+              69,
+              108,
+              32,
+              99,
+              97,
+              109,
+              112,
+              111,
+              32,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              32,
+              100,
+              101,
+              98,
+              101,
+              32,
+              115,
+              101,
+              114,
+              32,
+              105,
+              103,
+              117,
+              97,
+              108,
+              32,
+              111,
+              32,
+              115,
+              117,
+              112,
+              101,
+              114,
+              105,
+              111,
+              114,
+              32,
+              97,
+              32,
+              48,
+              46,
+              34,
+              93,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              91,
+              34,
+              69,
+              108,
+              32,
+              99,
+              97,
+              109,
+              112,
+              111,
+              32,
+              115,
+              116,
+              111,
+              99,
+              107,
+              32,
+              100,
+              101,
+              98,
+              101,
+              32,
+              115,
+              101,
+              114,
+              32,
+              105,
+              103,
+              117,
+              97,
+              108,
+              32,
+              111,
+              32,
+              115,
+              117,
+              112,
+              101,
+              114,
+              105,
+              111,
+              114,
+              32,
+              97,
+              32,
+              48,
+              46,
+              34,
+              93,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 115,
+          "responseSize": 291
+        },
+        "id": "93e472aa-656f-409a-ac47-a3c92941ef7e",
+        "assertions": [
+          {
+            "assertion": "HTTP 422",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Errores en los cuatro campos",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "62600741-fb0c-43ae-ab41-9a3995c5a6e5",
+          "length": 14,
+          "cycles": 1,
+          "position": 10,
+          "iteration": 0,
+          "httpRequestId": "cb5a3707-88db-45b9-bf71-2583f94a53bb"
+        },
+        "item": {
+          "id": "e7cb81d7-ba65-494b-9b96-3df8a6839091",
+          "name": "11 - Búsqueda por autor",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "search"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "J.K. Rowling"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "2ea4407b-7fbb-4cb9-863f-788f9e93b8b6",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Autor correcto\", function () { const a=pm.response.json(); pm.expect(a.length).to.be.greaterThan(0); pm.expect(a.every(b => b.author.includes(\"J.K. Rowling\"))).to.eql(true); });"
+                ],
+                "_lastExecutionId": "5b5bafd5-cb3d-49b9-85f5-cdf0bcddf686"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "search"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [
+              {
+                "key": "author",
+                "value": "J.K.%20Rowling"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "32c3adb3-1df0-4e96-a6b6-58ba7ed03442",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "80e1f8ec-21c5-4d33-9afc-c3adfecd35da",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:17 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              72,
+              97,
+              114,
+              114,
+              121,
+              32,
+              80,
+              111,
+              116,
+              116,
+              101,
+              114,
+              32,
+              121,
+              32,
+              108,
+              97,
+              32,
+              112,
+              105,
+              101,
+              100,
+              114,
+              97,
+              32,
+              102,
+              105,
+              108,
+              111,
+              115,
+              111,
+              102,
+              97,
+              108,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              74,
+              46,
+              75,
+              46,
+              32,
+              82,
+              111,
+              119,
+              108,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              97,
+              108,
+              117,
+              109,
+              110,
+              111,
+              32,
+              100,
+              101,
+              115,
+              99,
+              117,
+              98,
+              114,
+              101,
+              32,
+              117,
+              110,
+              32,
+              109,
+              117,
+              110,
+              100,
+              111,
+              32,
+              100,
+              101,
+              32,
+              109,
+              97,
+              103,
+              105,
+              97,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              54,
+              46,
+              57,
+              53,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              56,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              70,
+              97,
+              110,
+              116,
+              97,
+              115,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 147,
+          "responseSize": 269
+        },
+        "id": "e7cb81d7-ba65-494b-9b96-3df8a6839091",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Autor correcto",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "b1c8ae48-8b7e-4caf-a86d-f7ee10213bd7",
+          "length": 14,
+          "cycles": 1,
+          "position": 11,
+          "iteration": 0,
+          "httpRequestId": "bfd65d6f-66de-4b31-a851-e161d0bcbb84"
+        },
+        "item": {
+          "id": "0c484cc4-0ae5-4279-9373-b718651fdf4d",
+          "name": "12 - Filtrado por género",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "genre"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Novela"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d35d75c6-0133-4117-9518-4e8049cedf16",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Género correcto\", function () { const a=pm.response.json(); pm.expect(a.length).to.be.greaterThan(0); pm.expect(a.every(b => b.genre===\"Novela\")).to.eql(true); });"
+                ],
+                "_lastExecutionId": "a60678f4-c95b-4f2e-a6df-138251dfc1f3"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "genre"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [
+              {
+                "key": "name",
+                "value": "Novela"
+              }
+            ],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "df0ef43f-eabf-4800-9ec0-f41326406cd2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "419c77bb-9983-4416-87d4-a9e6f635a359",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:17 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              112,
+              114,
+              105,
+              110,
+              99,
+              105,
+              112,
+              105,
+              116,
+              111,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              110,
+              116,
+              111,
+              105,
+              110,
+              101,
+              32,
+              100,
+              101,
+              32,
+              83,
+              97,
+              105,
+              110,
+              116,
+              45,
+              69,
+              120,
+              117,
+              112,
+              92,
+              117,
+              48,
+              48,
+              101,
+              57,
+              114,
+              121,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              112,
+              101,
+              113,
+              117,
+              101,
+              92,
+              117,
+              48,
+              48,
+              102,
+              49,
+              111,
+              32,
+              112,
+              114,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              110,
+              99,
+              105,
+              112,
+              101,
+              32,
+              118,
+              105,
+              115,
+              105,
+              116,
+              97,
+              32,
+              100,
+              105,
+              115,
+              116,
+              105,
+              110,
+              116,
+              111,
+              115,
+              32,
+              112,
+              108,
+              97,
+              110,
+              101,
+              116,
+              97,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              50,
+              46,
+              53,
+              48,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              48,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              118,
+              101,
+              108,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 154,
+          "responseSize": 277
+        },
+        "id": "0c484cc4-0ae5-4279-9373-b718651fdf4d",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Género correcto",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "6330e049-0e8e-4a84-afcc-9984b6be2d41",
+          "length": 14,
+          "cycles": 1,
+          "position": 12,
+          "iteration": 0,
+          "httpRequestId": "40612a22-bb6d-4eba-90e3-d556ddaaba95"
+        },
+        "item": {
+          "id": "6e389e07-2727-47e7-a21b-8c8c634f0023",
+          "name": "13 - Libros disponibles",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books",
+                "available"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "06b866c4-0fe9-4bf4-9a99-57a32d806eff",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Solo stock positivo\", function () { const a=pm.response.json(); pm.expect(a.length).to.be.greaterThan(0); pm.expect(a.every(b => b.stock>0)).to.eql(true); });"
+                ],
+                "_lastExecutionId": "0bdd2277-7989-47ff-98a0-dc01c37d6c12"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books",
+              "available"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "87ee04ee-c1a6-4bb7-a9fc-8637169eafec",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "cfd4c3a8-8017-4882-8387-df10a4044933",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:17 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              72,
+              97,
+              114,
+              114,
+              121,
+              32,
+              80,
+              111,
+              116,
+              116,
+              101,
+              114,
+              32,
+              121,
+              32,
+              108,
+              97,
+              32,
+              112,
+              105,
+              101,
+              100,
+              114,
+              97,
+              32,
+              102,
+              105,
+              108,
+              111,
+              115,
+              111,
+              102,
+              97,
+              108,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              74,
+              46,
+              75,
+              46,
+              32,
+              82,
+              111,
+              119,
+              108,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              97,
+              108,
+              117,
+              109,
+              110,
+              111,
+              32,
+              100,
+              101,
+              115,
+              99,
+              117,
+              98,
+              114,
+              101,
+              32,
+              117,
+              110,
+              32,
+              109,
+              117,
+              110,
+              100,
+              111,
+              32,
+              100,
+              101,
+              32,
+              109,
+              97,
+              103,
+              105,
+              97,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              54,
+              46,
+              57,
+              53,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              56,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              70,
+              97,
+              110,
+              116,
+              97,
+              115,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 126,
+          "responseSize": 269
+        },
+        "id": "6e389e07-2727-47e7-a21b-8c8c634f0023",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Solo stock positivo",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a7ad4647-3e32-4a4f-8805-6506f16fd611",
+          "length": 14,
+          "cycles": 1,
+          "position": 13,
+          "iteration": 0,
+          "httpRequestId": "98d24b0e-bdb1-4e3c-8acd-e5c0c966ca32"
+        },
+        "item": {
+          "id": "db1342e4-5f14-4ae9-80e3-2f96165907e8",
+          "name": "14 - Listado final",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "books"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "50aab169-2958-41b2-80ba-67e3d71f2aa8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Respuesta JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"El eliminado ya no aparece\", function () { const a=pm.response.json(); pm.expect(a.some(b => String(b.id)===String(pm.collectionVariables.get(\"book3Id\")))).to.eql(false); });"
+                ],
+                "_lastExecutionId": "3ba24858-2e58-41c7-a0a6-223d9ff00cf6"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "books"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "21dc4f06-5d5b-4305-9553-099c0c40c57b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "233fa052-4b6d-412d-af09-17efe4a17f5f",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.28"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 17 Dec 2026 09:11:17 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              72,
+              97,
+              114,
+              114,
+              121,
+              32,
+              80,
+              111,
+              116,
+              116,
+              101,
+              114,
+              32,
+              121,
+              32,
+              108,
+              97,
+              32,
+              112,
+              105,
+              101,
+              100,
+              114,
+              97,
+              32,
+              102,
+              105,
+              108,
+              111,
+              115,
+              111,
+              102,
+              97,
+              108,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              74,
+              46,
+              75,
+              46,
+              32,
+              82,
+              111,
+              119,
+              108,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              97,
+              108,
+              117,
+              109,
+              110,
+              111,
+              32,
+              100,
+              101,
+              115,
+              99,
+              117,
+              98,
+              114,
+              101,
+              32,
+              117,
+              110,
+              32,
+              109,
+              117,
+              110,
+              100,
+              111,
+              32,
+              100,
+              101,
+              32,
+              109,
+              97,
+              103,
+              105,
+              97,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              54,
+              46,
+              57,
+              53,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              56,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              70,
+              97,
+              110,
+              116,
+              97,
+              115,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125,
+              44,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              69,
+              108,
+              32,
+              112,
+              114,
+              105,
+              110,
+              99,
+              105,
+              112,
+              105,
+              116,
+              111,
+              34,
+              44,
+              34,
+              97,
+              117,
+              116,
+              104,
+              111,
+              114,
+              34,
+              58,
+              34,
+              65,
+              110,
+              116,
+              111,
+              105,
+              110,
+              101,
+              32,
+              100,
+              101,
+              32,
+              83,
+              97,
+              105,
+              110,
+              116,
+              45,
+              69,
+              120,
+              117,
+              112,
+              92,
+              117,
+              48,
+              48,
+              101,
+              57,
+              114,
+              121,
+              34,
+              44,
+              34,
+              100,
+              101,
+              115,
+              99,
+              114,
+              105,
+              112,
+              116,
+              105,
+              111,
+              110,
+              34,
+              58,
+              34,
+              85,
+              110,
+              32,
+              112,
+              101,
+              113,
+              117,
+              101,
+              92,
+              117,
+              48,
+              48,
+              102,
+              49,
+              111,
+              32,
+              112,
+              114,
+              92,
+              117,
+              48,
+              48,
+              101,
+              100,
+              110,
+              99,
+              105,
+              112,
+              101,
+              32,
+              118,
+              105,
+              115,
+              105,
+              116,
+              97,
+              32,
+              100,
+              105,
+              115,
+              116,
+              105,
+              110,
+              116,
+              111,
+              115,
+              32,
+              112,
+              108,
+              97,
+              110,
+              101,
+              116,
+              97,
+              115,
+              46,
+              34,
+              44,
+              34,
+              112,
+              114,
+              105,
+              99,
+              101,
+              34,
+              58,
+              34,
+              49,
+              50,
+              46,
+              53,
+              48,
+              34,
+              44,
+              34,
+              115,
+              116,
+              111,
+              99,
+              107,
+              34,
+              58,
+              48,
+              44,
+              34,
+              103,
+              101,
+              110,
+              114,
+              101,
+              34,
+              58,
+              34,
+              78,
+              111,
+              118,
+              101,
+              108,
+              97,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              53,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              44,
+              34,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              49,
+              55,
+              84,
+              48,
+              57,
+              58,
+              49,
+              49,
+              58,
+              49,
+              54,
+              46,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              90,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 139,
+          "responseSize": 545
+        },
+        "id": "db1342e4-5f14-4ae9-80e3-2f96165907e8",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Respuesta JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "El eliminado ya no aparece",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 3338
+    },
+    "failures": [],
+    "error": null
+  }
+}

@@ -1,0 +1,107 @@
+newman
+
+API Biblioteca - CRUD y ampliaciones
+
+→ 01 - Listar libros
+  GET http://127.0.0.1:8000/api/books [200 OK, 223B, 159ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  Devuelve un array
+
+→ 02 - Crear libro 1
+  POST http://127.0.0.1:8000/api/books [201 Created, 493B, 186ms]
+  ✓  HTTP 201
+  ✓  Respuesta JSON
+  ✓  Libro registrado
+
+→ 03 - Crear libro 2
+  POST http://127.0.0.1:8000/api/books [201 Created, 487B, 154ms]
+  ✓  HTTP 201
+  ✓  Respuesta JSON
+  ✓  Libro registrado
+
+→ 04 - Crear libro 3
+  POST http://127.0.0.1:8000/api/books [201 Created, 461B, 148ms]
+  ✓  HTTP 201
+  ✓  Respuesta JSON
+  ✓  Libro registrado
+
+→ 05 - Consultar libro por ID
+  GET http://127.0.0.1:8000/api/books/1 [200 OK, 488B, 135ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  ID correcto
+
+→ 06 - Modificar precio y stock (PUT)
+  PUT http://127.0.0.1:8000/api/books/1 [200 OK, 488B, 129ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  Precio y stock actualizados
+
+→ 07 - Actualizar descripción (PATCH)
+  PATCH http://127.0.0.1:8000/api/books/2 [200 OK, 496B, 135ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  Descripción actualizada y título conservado
+
+→ 08 - Eliminar libro
+  DELETE http://127.0.0.1:8000/api/books/3 [200 OK, 265B, 117ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  Confirma eliminación
+
+→ 09 - Libro inexistente (404)
+  GET http://127.0.0.1:8000/api/books/3 [404 Not Found, 297B, 157ms]
+  ✓  HTTP 404
+  ✓  Respuesta JSON
+  ✓  Devuelve mensaje de error
+
+→ 10 - Datos incorrectos (422)
+  POST http://127.0.0.1:8000/api/books [422 Unprocessable Content, 531B, 115ms]
+  ✓  HTTP 422
+  ✓  Respuesta JSON
+  ✓  Errores en los cuatro campos
+
+→ 11 - Búsqueda por autor
+  GET http://127.0.0.1:8000/api/books/search?author=J.K. Rowling [200 OK, 490B, 147ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  Autor correcto
+
+→ 12 - Filtrado por género
+  GET http://127.0.0.1:8000/api/books/genre?name=Novela [200 OK, 498B, 154ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  Género correcto
+
+→ 13 - Libros disponibles
+  GET http://127.0.0.1:8000/api/books/available [200 OK, 490B, 126ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  Solo stock positivo
+
+→ 14 - Listado final
+  GET http://127.0.0.1:8000/api/books [200 OK, 766B, 139ms]
+  ✓  HTTP 200
+  ✓  Respuesta JSON
+  ✓  El eliminado ya no aparece
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 14 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 14 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 42 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 2.3s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 3.34kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 142ms [min: 115ms, max: 186ms, s.d.: 18ms] │
+└───────────────────────────────────────────────────────────────────┘

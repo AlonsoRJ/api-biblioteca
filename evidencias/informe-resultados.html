@@ -1,0 +1,175 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Informe de ejecución Newman - API Biblioteca</title><style>*{box-sizing:border-box}body{margin:0;background:#e8edf2;color:#152338;font:16px Arial,sans-serif}main{max-width:1180px;margin:0 auto;padding:24px}section{margin-bottom:20px;background:white;padding:28px 32px;border:1px solid #d6e0e9;border-radius:12px;break-inside:avoid}.top{font-size:13px;font-weight:bold;color:#465b71;letter-spacing:1.2px;text-transform:uppercase;display:flex;justify-content:space-between;border-bottom:1px solid #d6e0e9;padding-bottom:12px;margin-bottom:20px}h1{font-size:30px;margin:0 0 10px}h2{font-size:24px;margin:0 0 15px}p{line-height:1.45;margin:8px 0}.url{display:flex;gap:12px;align-items:center;padding:12px 14px;background:#eff4f7;border-radius:6px;overflow-wrap:anywhere;font:14px 'DejaVu Sans Mono',monospace}.method{color:#175168;font-size:15px;font-weight:bold}.status{display:flex;gap:14px;align-items:center;margin:15px 0}.pill{padding:7px 12px;border-radius:5px;font-weight:bold;background:#e5f5e9;color:#185e32}.expected-error{background:#fff2cf;color:#815500}.muted{color:#526a80;font-size:13px}.panes{display:grid;grid-template-columns:1fr 1.15fr;gap:15px}.mono{font:13px/1.53 'DejaVu Sans Mono',monospace;margin:0;color:#d9e7ef;white-space:pre-wrap;overflow-wrap:anywhere;background:#182839;border-radius:7px;padding:14px}.label{font-weight:bold;font-size:13px;color:#40566c;margin-bottom:7px}.checks{margin-top:17px;background:#f0f7f2;border-radius:6px;padding:12px 14px;color:#205d36;font-size:13px;line-height:1.7}.checks strong{font-size:14px}.checks ul{padding-left:22px;margin:5px 0 0}.metrics{display:flex;gap:12px;margin:22px 0}.metric{flex:1;background:#eff6f2;border-radius:7px;padding:15px}.metric b{display:block;color:#185e32;font-size:30px;margin-top:8px}table{border-collapse:collapse;width:100%;margin-top:18px;font-size:14px}td,th{padding:7px 9px;border-bottom:1px solid #e4e9ef;text-align:left}th{background:#f0f3f5}td:nth-child(3){font-weight:bold;color:#185e32}@media print{body{background:white}main{padding:0}section{border:0;page-break-after:always;margin:0;padding:14px}section:last-child{page-break-after:auto}}</style><main><section id="resumen"><div class="top"><span>2.º DAW · Laravel</span><span>Informe de ejecución real</span></div><h1>Pruebas de la API Biblioteca</h1><p>Laravel 12 · PHP 8.4 · MariaDB 11.8 (conexión MySQL) · Newman 6.2.1</p><p>Petición y respuesta de cada prueba, extraídas del archivo JSON de resultados de la colección Postman.</p><div class="metrics"><div class="metric">Peticiones realizadas<b>14</b></div><div class="metric">Comprobaciones correctas<b>42</b></div><div class="metric">Comprobaciones fallidas<b>0</b></div></div><table><thead><tr><th>Prueba</th><th>Método</th><th>HTTP</th><th>Correctas</th></tr></thead><tbody><tr><td>01 - Listar libros</td><td>GET</td><td>200</td><td>3/3</td></tr><tr><td>02 - Crear libro 1</td><td>POST</td><td>201</td><td>3/3</td></tr><tr><td>03 - Crear libro 2</td><td>POST</td><td>201</td><td>3/3</td></tr><tr><td>04 - Crear libro 3</td><td>POST</td><td>201</td><td>3/3</td></tr><tr><td>05 - Consultar libro por ID</td><td>GET</td><td>200</td><td>3/3</td></tr><tr><td>06 - Modificar precio y stock (PUT)</td><td>PUT</td><td>200</td><td>3/3</td></tr><tr><td>07 - Actualizar descripción (PATCH)</td><td>PATCH</td><td>200</td><td>3/3</td></tr><tr><td>08 - Eliminar libro</td><td>DELETE</td><td>200</td><td>3/3</td></tr><tr><td>09 - Libro inexistente (404)</td><td>GET</td><td>404</td><td>3/3</td></tr><tr><td>10 - Datos incorrectos (422)</td><td>POST</td><td>422</td><td>3/3</td></tr><tr><td>11 - Búsqueda por autor</td><td>GET</td><td>200</td><td>3/3</td></tr><tr><td>12 - Filtrado por género</td><td>GET</td><td>200</td><td>3/3</td></tr><tr><td>13 - Libros disponibles</td><td>GET</td><td>200</td><td>3/3</td></tr><tr><td>14 - Listado final</td><td>GET</td><td>200</td><td>3/3</td></tr></tbody></table><p class="muted">Los códigos 404 y 422 son los resultados esperados en las pruebas de error. Este informe no es una captura de la interfaz gráfica de Postman.</p></section><section id="prueba-01"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 01 de 14</span></div><h2>01 - Listar libros</h2><div class="url"><span class="method">GET</span><span>http://127.0.0.1:8000/api/books</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">159 ms · 2 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>Devuelve un array</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">[]</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-02"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 02 de 14</span></div><h2>02 - Crear libro 1</h2><div class="url"><span class="method">POST</span><span>http://127.0.0.1:8000/api/books</span></div><div class="status"><span class="pill">HTTP 201 Created</span><span class="muted">186 ms · 267 bytes</span></div><div class="panes"><div><div class="label">Cuerpo de la petición · JSON</div><pre class="mono">{
+  &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+  &quot;author&quot;: &quot;J.K. Rowling&quot;,
+  &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+  &quot;price&quot;: 19.95,
+  &quot;stock&quot;: 5,
+  &quot;genre&quot;: &quot;Fantasía&quot;
+}</pre><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 201</li><li>Respuesta JSON</li><li>Libro registrado</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+  &quot;author&quot;: &quot;J.K. Rowling&quot;,
+  &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+  &quot;price&quot;: &quot;19.95&quot;,
+  &quot;stock&quot;: 5,
+  &quot;genre&quot;: &quot;Fantasía&quot;,
+  &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-03"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 03 de 14</span></div><h2>03 - Crear libro 2</h2><div class="url"><span class="method">POST</span><span>http://127.0.0.1:8000/api/books</span></div><div class="status"><span class="pill">HTTP 201 Created</span><span class="muted">154 ms · 261 bytes</span></div><div class="panes"><div><div class="label">Cuerpo de la petición · JSON</div><pre class="mono">{
+  &quot;title&quot;: &quot;El principito&quot;,
+  &quot;author&quot;: &quot;Antoine de Saint-Exupéry&quot;,
+  &quot;description&quot;: &quot;El viaje de un pequeño príncipe.&quot;,
+  &quot;price&quot;: 12.5,
+  &quot;stock&quot;: 0,
+  &quot;genre&quot;: &quot;Novela&quot;
+}</pre><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 201</li><li>Respuesta JSON</li><li>Libro registrado</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;id&quot;: 2,
+  &quot;title&quot;: &quot;El principito&quot;,
+  &quot;author&quot;: &quot;Antoine de Saint-Exupéry&quot;,
+  &quot;description&quot;: &quot;El viaje de un pequeño príncipe.&quot;,
+  &quot;price&quot;: &quot;12.50&quot;,
+  &quot;stock&quot;: 0,
+  &quot;genre&quot;: &quot;Novela&quot;,
+  &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-04"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 04 de 14</span></div><h2>04 - Crear libro 3</h2><div class="url"><span class="method">POST</span><span>http://127.0.0.1:8000/api/books</span></div><div class="status"><span class="pill">HTTP 201 Created</span><span class="muted">148 ms · 235 bytes</span></div><div class="panes"><div><div class="label">Cuerpo de la petición · JSON</div><pre class="mono">{
+  &quot;title&quot;: &quot;1984&quot;,
+  &quot;author&quot;: &quot;George Orwell&quot;,
+  &quot;description&quot;: &quot;Una historia sobre una sociedad vigilada.&quot;,
+  &quot;price&quot;: 14.9,
+  &quot;stock&quot;: 3,
+  &quot;genre&quot;: &quot;Novela&quot;
+}</pre><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 201</li><li>Respuesta JSON</li><li>Libro registrado</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;id&quot;: 3,
+  &quot;title&quot;: &quot;1984&quot;,
+  &quot;author&quot;: &quot;George Orwell&quot;,
+  &quot;description&quot;: &quot;Una historia sobre una sociedad vigilada.&quot;,
+  &quot;price&quot;: &quot;14.90&quot;,
+  &quot;stock&quot;: 3,
+  &quot;genre&quot;: &quot;Novela&quot;,
+  &quot;created_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-05"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 05 de 14</span></div><h2>05 - Consultar libro por ID</h2><div class="url"><span class="method">GET</span><span>http://127.0.0.1:8000/api/books/1</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">135 ms · 267 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>ID correcto</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+  &quot;author&quot;: &quot;J.K. Rowling&quot;,
+  &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+  &quot;price&quot;: &quot;19.95&quot;,
+  &quot;stock&quot;: 5,
+  &quot;genre&quot;: &quot;Fantasía&quot;,
+  &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-06"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 06 de 14</span></div><h2>06 - Modificar precio y stock (PUT)</h2><div class="url"><span class="method">PUT</span><span>http://127.0.0.1:8000/api/books/1</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">129 ms · 267 bytes</span></div><div class="panes"><div><div class="label">Cuerpo de la petición · JSON</div><pre class="mono">{
+  &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+  &quot;author&quot;: &quot;J.K. Rowling&quot;,
+  &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+  &quot;price&quot;: 16.95,
+  &quot;stock&quot;: 8,
+  &quot;genre&quot;: &quot;Fantasía&quot;
+}</pre><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>Precio y stock actualizados</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+  &quot;author&quot;: &quot;J.K. Rowling&quot;,
+  &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+  &quot;price&quot;: &quot;16.95&quot;,
+  &quot;stock&quot;: 8,
+  &quot;genre&quot;: &quot;Fantasía&quot;,
+  &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-07"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 07 de 14</span></div><h2>07 - Actualizar descripción (PATCH)</h2><div class="url"><span class="method">PATCH</span><span>http://127.0.0.1:8000/api/books/2</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">135 ms · 275 bytes</span></div><div class="panes"><div><div class="label">Cuerpo de la petición · JSON</div><pre class="mono">{
+  &quot;description&quot;: &quot;Un pequeño príncipe visita distintos planetas.&quot;
+}</pre><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>Descripción actualizada y título conservado</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;id&quot;: 2,
+  &quot;title&quot;: &quot;El principito&quot;,
+  &quot;author&quot;: &quot;Antoine de Saint-Exupéry&quot;,
+  &quot;description&quot;: &quot;Un pequeño príncipe visita distintos planetas.&quot;,
+  &quot;price&quot;: &quot;12.50&quot;,
+  &quot;stock&quot;: 0,
+  &quot;genre&quot;: &quot;Novela&quot;,
+  &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-08"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 08 de 14</span></div><h2>08 - Eliminar libro</h2><div class="url"><span class="method">DELETE</span><span>http://127.0.0.1:8000/api/books/3</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">117 ms · 44 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>Confirma eliminación</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;message&quot;: &quot;Libro eliminado correctamente.&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-09"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 09 de 14</span></div><h2>09 - Libro inexistente (404)</h2><div class="url"><span class="method">GET</span><span>http://127.0.0.1:8000/api/books/3</span></div><div class="status"><span class="pill expected-error">HTTP 404 Not Found</span><span class="muted">157 ms · 69 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 404</li><li>Respuesta JSON</li><li>Devuelve mensaje de error</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;message&quot;: &quot;No query results for model [App\\Models\\Book] 3&quot;
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-10"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 10 de 14</span></div><h2>10 - Datos incorrectos (422)</h2><div class="url"><span class="method">POST</span><span>http://127.0.0.1:8000/api/books</span></div><div class="status"><span class="pill expected-error">HTTP 422 Unprocessable Content</span><span class="muted">115 ms · 291 bytes</span></div><div class="panes"><div><div class="label">Cuerpo de la petición · JSON</div><pre class="mono">{
+  &quot;title&quot;: &quot;&quot;,
+  &quot;price&quot;: -5,
+  &quot;stock&quot;: -2,
+  &quot;genre&quot;: &quot;Novela&quot;
+}</pre><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 422</li><li>Respuesta JSON</li><li>Errores en los cuatro campos</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">{
+  &quot;message&quot;: &quot;El campo título es obligatorio. (and 3 more errors)&quot;,
+  &quot;errors&quot;: {
+    &quot;title&quot;: [
+      &quot;El campo título es obligatorio.&quot;
+    ],
+    &quot;author&quot;: [
+      &quot;El campo autor es obligatorio.&quot;
+    ],
+    &quot;price&quot;: [
+      &quot;El campo precio debe ser igual o superior a 0.&quot;
+    ],
+    &quot;stock&quot;: [
+      &quot;El campo stock debe ser igual o superior a 0.&quot;
+    ]
+  }
+}</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-11"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 11 de 14</span></div><h2>11 - Búsqueda por autor</h2><div class="url"><span class="method">GET</span><span>http://127.0.0.1:8000/api/books/search?author=J.K.%20Rowling</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">147 ms · 269 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>Autor correcto</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+    &quot;author&quot;: &quot;J.K. Rowling&quot;,
+    &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+    &quot;price&quot;: &quot;16.95&quot;,
+    &quot;stock&quot;: 8,
+    &quot;genre&quot;: &quot;Fantasía&quot;,
+    &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+  }
+]</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-12"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 12 de 14</span></div><h2>12 - Filtrado por género</h2><div class="url"><span class="method">GET</span><span>http://127.0.0.1:8000/api/books/genre?name=Novela</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">154 ms · 277 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>Género correcto</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">[
+  {
+    &quot;id&quot;: 2,
+    &quot;title&quot;: &quot;El principito&quot;,
+    &quot;author&quot;: &quot;Antoine de Saint-Exupéry&quot;,
+    &quot;description&quot;: &quot;Un pequeño príncipe visita distintos planetas.&quot;,
+    &quot;price&quot;: &quot;12.50&quot;,
+    &quot;stock&quot;: 0,
+    &quot;genre&quot;: &quot;Novela&quot;,
+    &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+  }
+]</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-13"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 13 de 14</span></div><h2>13 - Libros disponibles</h2><div class="url"><span class="method">GET</span><span>http://127.0.0.1:8000/api/books/available</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">126 ms · 269 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>Solo stock positivo</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+    &quot;author&quot;: &quot;J.K. Rowling&quot;,
+    &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+    &quot;price&quot;: &quot;16.95&quot;,
+    &quot;stock&quot;: 8,
+    &quot;genre&quot;: &quot;Fantasía&quot;,
+    &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+  }
+]</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section><section id="prueba-14"><div class="top"><span>API Biblioteca · Ejecución Newman</span><span>Prueba 14 de 14</span></div><h2>14 - Listado final</h2><div class="url"><span class="method">GET</span><span>http://127.0.0.1:8000/api/books</span></div><div class="status"><span class="pill">HTTP 200 OK</span><span class="muted">139 ms · 545 bytes</span></div><div class="panes"><div><div class="label">Petición</div><p class="muted">Sin cuerpo. Se envió la cabecera Accept: application/json.</p><div class="checks"><strong>Comprobaciones superadas: 3/3</strong><ul><li>HTTP 200</li><li>Respuesta JSON</li><li>El eliminado ya no aparece</li></ul></div></div><div><div class="label">Cuerpo de la respuesta · JSON</div><pre class="mono">[
+  {
+    &quot;id&quot;: 1,
+    &quot;title&quot;: &quot;Harry Potter y la piedra filosofal&quot;,
+    &quot;author&quot;: &quot;J.K. Rowling&quot;,
+    &quot;description&quot;: &quot;Un alumno descubre un mundo de magia.&quot;,
+    &quot;price&quot;: &quot;16.95&quot;,
+    &quot;stock&quot;: 8,
+    &quot;genre&quot;: &quot;Fantasía&quot;,
+    &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+  },
+  {
+    &quot;id&quot;: 2,
+    &quot;title&quot;: &quot;El principito&quot;,
+    &quot;author&quot;: &quot;Antoine de Saint-Exupéry&quot;,
+    &quot;description&quot;: &quot;Un pequeño príncipe visita distintos planetas.&quot;,
+    &quot;price&quot;: &quot;12.50&quot;,
+    &quot;stock&quot;: 0,
+    &quot;genre&quot;: &quot;Novela&quot;,
+    &quot;created_at&quot;: &quot;2026-12-17T09:11:15.000000Z&quot;,
+    &quot;updated_at&quot;: &quot;2026-12-17T09:11:16.000000Z&quot;
+  }
+]</pre></div></div><p class="muted">Respuesta real registrada por Newman (ejecutor de colecciones Postman). El formato JSON se ha indentado para facilitar su lectura.</p></section></main></html>
